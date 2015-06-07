@@ -37,3 +37,32 @@ This xml is jaxb generated and has a choice. If an error occurred, the errortext
 Each Out.... XSD element has the Errortext or the result of the function.
 
 Each In.... XSD element has the username and password, to become stateless, plus additional informations like email address, see above or ChatID, UserID, and so on.
+
+We added a shortname xsd schema in the meantime. It is to reduce the traffic between the server and the smartphone client. The signup is now looking ike this.
+```xml
+<!-- Signup Information Input -->
+<xs:element name="ISiUp">
+	<!-- In Signup User -->
+	<xs:complexType>
+		<xs:sequence>
+			<xs:element type="xs:string" name="UN"/>
+			<xs:element type="xs:string" name="PW"/>
+			<xs:element type="xs:string" name="E"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:element>
+<!-- Returned Signup Information -->
+<xs:element name="OSiUp">
+	<!-- Out Signup User -->
+	<xs:complexType>
+		<xs:choice>
+			<xs:sequence>
+				<xs:element type="xs:string" name="UN"/>
+				<xs:element type="xs:int" name="UID"/>
+				<xs:element type="xs:string" name="SU"/>
+				<xs:element type="xs:string" name="R"/>
+			</xs:sequence>
+			<xs:element type="xs:string" name="ET"/>
+		</xs:choice>
+	</xs:complexType>
+</xs:element>
